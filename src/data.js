@@ -217,11 +217,13 @@ export const projects = [
  *  - `repos` gives hand-written descriptions (GitHub's own text is used otherwise);
  *    stars and language always come live from GitHub, these values are only the fallback.
  *  - `exclude` hides a repo even if an organization owns it, e.g. 'some-org/some-repo'.
+ *  - `last` moves organizations to the end of the list; the others are sorted by PR count.
  *  - `prs` is the snapshot shown only when GitHub can't be reached.
  */
 export const openSource = {
   user: 'anya-xcode',
   exclude: [],
+  last: ['nst-sdc'],
   snapshot: '2026-11-12',
   repos: {
     'ohcnetwork/care_fe': { about: 'Digital public good for healthcare delivery', stars: 686, lang: 'TypeScript' },
