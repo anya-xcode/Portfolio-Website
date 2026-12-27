@@ -9,11 +9,14 @@ export default function Nav() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   useEffect(() => {
+    const sections = nav.map((n) => document.getElementById(n.id)).filter(Boolean);
+    // The observer only says that a boundary was crossed; positions decide the section, so turning back
+    // at a boundary can't leave the wrong link lit. Above the first section (the hero) nothing is.
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      () => setActive(sections.findLast((el) => el.getBoundingClientRect().top <= window.innerHeight / 2)?.id ?? ''),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    ['top', ...nav.map((n) => n.id)].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    sections.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
